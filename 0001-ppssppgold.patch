@@ -1,0 +1,43 @@
+---
+ UI/NativeApp.cpp      | 8 ++++----
+ headless/Headless.cpp | 8 ++++----
+ 2 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/UI/NativeApp.cpp b/UI/NativeApp.cpp
+
+--- a/UI/NativeApp.cpp
++++ b/UI/NativeApp.cpp
+@@ -698,10 +698,10 @@ void NativeInit(int argc, const char *argv[], const CommandLineOptions &cmdLineO
+ #if !defined(MOBILE_DEVICE) && !defined(_WIN32) && !PPSSPP_PLATFORM(SWITCH)
+ 	g_VFS.Register("", new DirectoryReader(File::GetExeDirectory() / "assets"));
+ 	g_VFS.Register("", new DirectoryReader(File::GetExeDirectory()));
+-	g_VFS.Register("", new DirectoryReader(Path("/usr/local/share/ppsspp/assets")));
+-	g_VFS.Register("", new DirectoryReader(Path("/usr/local/share/games/ppsspp/assets")));
+-	g_VFS.Register("", new DirectoryReader(Path("/usr/share/ppsspp/assets")));
+-	g_VFS.Register("", new DirectoryReader(Path("/usr/share/games/ppsspp/assets")));
++	g_VFS.Register("", new DirectoryReader(Path("/usr/local/share/ppssppgold/assets")));
++	g_VFS.Register("", new DirectoryReader(Path("/usr/local/share/games/ppssppgold/assets")));
++	g_VFS.Register("", new DirectoryReader(Path("/usr/share/ppssppgold/assets")));
++	g_VFS.Register("", new DirectoryReader(Path("/usr/share/games/ppssppgold/assets")));
+ #elif defined(_WIN32) && !PPSSPP_PLATFORM(UWP)
+ 	const Path &exePath = File::GetExeDirectory();
+ 	g_VFS.Register("", new DirectoryReader(exePath / "assets"));
+diff --git a/headless/Headless.cpp b/headless/Headless.cpp
+
+--- a/headless/Headless.cpp
++++ b/headless/Headless.cpp
+@@ -1904,10 +1904,10 @@ int main(int argc, const char* argv[]) {
+ 	g_forwardHostOutput = !testOptions.compare && !testOptions.bench;
+ 
+ #if PPSSPP_PLATFORM(LINUX) && !PPSSPP_PLATFORM(ANDROID)
+-	g_VFS.Register("", new DirectoryReader(Path("/usr/local/share/ppsspp/assets")));
+-	g_VFS.Register("", new DirectoryReader(Path("/usr/local/share/games/ppsspp/assets")));
+-	g_VFS.Register("", new DirectoryReader(Path("/usr/share/ppsspp/assets")));
+-	g_VFS.Register("", new DirectoryReader(Path("/usr/share/games/ppsspp/assets")));
++	g_VFS.Register("", new DirectoryReader(Path("/usr/local/share/ppssppgold/assets")));
++	g_VFS.Register("", new DirectoryReader(Path("/usr/local/share/games/ppssppgold/assets")));
++	g_VFS.Register("", new DirectoryReader(Path("/usr/share/ppssppgold/assets")));
++	g_VFS.Register("", new DirectoryReader(Path("/usr/share/games/ppssppgold/assets")));
+ #endif
+ 
+ 	UpdateUIState(UISTATE_INGAME);
